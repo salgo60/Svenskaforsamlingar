@@ -17,7 +17,17 @@
       ],
       "crs": "EPSG:3011",
       "license": "CC BY",
-      "modifications": "Fixed geographic crop from WMS; corner-georeferenced preview"
+      "modifications": "Fixed geographic WMS crop; reprojected from EPSG:3011 to EPSG:3857 XYZ tiles",
+      "tile_bounds": [
+        18.0,
+        59.26772173392667,
+        18.13177331638646,
+        59.33511290316461
+      ],
+      "minzoom": 7,
+      "maxzoom": 13,
+      "tiles": "1885/{z}/{x}/{y}.png",
+      "tile_count": 28
     },
     {
       "year": 1934,
@@ -36,7 +46,17 @@
       ],
       "crs": "EPSG:3011",
       "license": "CC BY",
-      "modifications": "Fixed geographic crop from WMS; corner-georeferenced preview"
+      "modifications": "Fixed geographic WMS crop; reprojected from EPSG:3011 to EPSG:3857 XYZ tiles",
+      "tile_bounds": [
+        18.0,
+        59.26772173392667,
+        18.13177331638646,
+        59.33511290316461
+      ],
+      "minzoom": 7,
+      "maxzoom": 13,
+      "tiles": "1934/{z}/{x}/{y}.png",
+      "tile_count": 28
     }
   ],
   "diagnostics": []
