@@ -1,0 +1,86 @@
+{
+  "source": "Riksarkivet TORA (CC0)",
+  "edition": "2026-12-16",
+  "layers": [
+    {
+      "id": "socken_forsamling",
+      "label": "Socknar och församlingar",
+      "rows": 3081,
+      "units": 2714,
+      "skipped": 0,
+      "inverted": 1
+    },
+    {
+      "id": "kommun_stad_koping",
+      "label": "Kommuner, städer och köpingar",
+      "rows": 3543,
+      "units": 2933,
+      "skipped": 0,
+      "inverted": 0
+    },
+    {
+      "id": "fogderi_stad",
+      "label": "Fögderier och städer",
+      "rows": 961,
+      "units": 444,
+      "skipped": 0,
+      "inverted": 0
+    },
+    {
+      "id": "kontrakt",
+      "label": "Kontrakt",
+      "rows": 539,
+      "units": 269,
+      "skipped": 0,
+      "inverted": 0
+    },
+    {
+      "id": "domsaga_radhusratt",
+      "label": "Domsagor och rådhusrätter",
+      "rows": 521,
+      "units": 371,
+      "skipped": 0,
+      "inverted": 0
+    },
+    {
+      "id": "harad_stad_skeppslag",
+      "label": "Härader, städer och skeppslag",
+      "rows": 421,
+      "units": 295,
+      "skipped": 0,
+      "inverted": 0
+    },
+    {
+      "id": "tingsratt",
+      "label": "Tingsrätter",
+      "rows": 143,
+      "units": 110,
+      "skipped": 0,
+      "inverted": 0
+    },
+    {
+      "id": "lan",
+      "label": "Län",
+      "rows": 80,
+      "units": 29,
+      "skipped": 0,
+      "inverted": 0
+    },
+    {
+      "id": "stift",
+      "label": "Stift",
+      "rows": 33,
+      "units": 13,
+      "skipped": 0,
+      "inverted": 0
+    },
+    {
+      "id": "hovratt",
+      "label": "Hovrätter",
+      "rows": 20,
+      "units": 6,
+      "skipped": 0,
+      "inverted": 0
+    }
+  ]
+}
