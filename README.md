@@ -1,5 +1,10 @@
 * [GITHUB yta för projektet](https://github.com/salgo60/Svenskaforsamlingar)
 
+* [TORA 2026 · HISTORISK GEOGRAFI Sveriges gränser genom tiderna](https://svenska-forsamlingar-open-data-audit.salgo60.chatgpt.site/)
+
+<img width="1369" height="944" alt="image" src="https://github.com/user-attachments/assets/7c691151-341f-4650-80b5-85fa78cd559e" />
+
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.11183840.svg)](https://doi.org/10.5281/zenodo.11183840)
 
 * Skuggbacklogg [Riksarkivet](https://github.com/salgo60/Svenskaforsamlingar/issues/2) / [Riksarkivet SBL](https://github.com/salgo60/Svenskaforsamlingar/issues/6)
