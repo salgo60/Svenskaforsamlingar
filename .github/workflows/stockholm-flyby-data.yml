@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/stockholm-flyby-data.yml'
+      - 'historical-flyby/prepare_stockholm.py'
 permissions:
   contents: write
 jobs:
