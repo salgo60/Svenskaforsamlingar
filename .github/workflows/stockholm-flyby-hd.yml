@@ -1,0 +1,27 @@
+name: Prepare high resolution Stockholm historical maps
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/stockholm-flyby-hd.yml'
+permissions:
+  contents: write
+jobs:
+  raster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow numpy rasterio
+      - run: python historical-flyby/prepare_stockholm_hd.py historical-flyby/data/stockholm
+      - name: Commit verified higher resolution tiles
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historical-flyby/data/stockholm/hd
+          git diff --cached --quiet && exit 0
+          git commit -m "Add high resolution Stockholm historical map tiles with source metadata"
+          git push
