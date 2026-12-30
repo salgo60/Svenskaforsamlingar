@@ -1,0 +1,75 @@
+{
+  "maps": [
+    {
+      "year": 1885,
+      "date": "1885",
+      "endpoint": "https://kartor.stockholm.se/bios/wms/app/dpmap/cust_sth/utbf/web/WMS_UTBF_1885",
+      "source": "https://stockholmskallan.stockholm.se/post/8975",
+      "credit": "Alfred Rudolf Lundgren, Herman Markman · Stockholms stadsarkiv · CC BY",
+      "archive": "SE/SSA/0234/J 4 A:12",
+      "file": "1885.png",
+      "request": "https://kartor.stockholm.se/bios/wms/app/dpmap/cust_sth/utbf/web/WMS_UTBF_1885?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&TILED=true&WIDTH=256&HEIGHT=256&SRS=EPSG%3A3011&STYLES=&BBOX=150000%2C6572500%2C157500%2C6580000",
+      "bbox": [
+        150000,
+        6572500,
+        157500,
+        6580000
+      ],
+      "crs": "EPSG:3011",
+      "license": "CC BY",
+      "modifications": "Genuine high-resolution WMS pixels, reprojected to Web Mercator XYZ; preview downsampled locally; no AI enhancement",
+      "tile_bounds": [
+        18.0,
+        59.26772173392667,
+        18.13177331638646,
+        59.33511290316461
+      ],
+      "minzoom": 7,
+      "maxzoom": 15,
+      "tiles": "1885/{z}/{x}/{y}.png",
+      "tile_count": 246,
+      "method": "WMS non-tiled GetMap",
+      "source_pixels": 4096,
+      "requests": 1,
+      "detail_delta": 16.174,
+      "tile_size": 512,
+      "source_metres_per_pixel": 1.831
+    },
+    {
+      "year": 1934,
+      "date": "1917–1934",
+      "endpoint": "https://kartor2.stockholm.se/bios/wms/app/dpmap/cust_sth/utbf/web/WMS_UTBF_1934",
+      "source": "https://stockholmskallan.stockholm.se/post/9231",
+      "credit": "August Emanuel Påhlman, Henning Hellberg · Stockholms stadsarkiv · CC BY",
+      "archive": "SE/SSA/0234/J 4 B:8",
+      "file": "1934.png",
+      "request": "https://kartor2.stockholm.se/bios/wms/app/dpmap/cust_sth/utbf/web/WMS_UTBF_1934?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image%2Fpng&TRANSPARENT=true&TILED=true&WIDTH=256&HEIGHT=256&SRS=EPSG%3A3011&STYLES=&BBOX=150000%2C6572500%2C157500%2C6580000",
+      "bbox": [
+        150000,
+        6572500,
+        157500,
+        6580000
+      ],
+      "crs": "EPSG:3011",
+      "license": "CC BY",
+      "modifications": "Genuine high-resolution WMS pixels, reprojected to Web Mercator XYZ; preview downsampled locally; no AI enhancement",
+      "tile_bounds": [
+        18.0,
+        59.26772173392667,
+        18.13177331638646,
+        59.33511290316461
+      ],
+      "minzoom": 7,
+      "maxzoom": 15,
+      "tiles": "1934/{z}/{x}/{y}.png",
+      "tile_count": 246,
+      "method": "WMS non-tiled GetMap",
+      "source_pixels": 4096,
+      "requests": 1,
+      "detail_delta": 13.593,
+      "tile_size": 512,
+      "source_metres_per_pixel": 1.831
+    }
+  ],
+  "diagnostics": []
+}
