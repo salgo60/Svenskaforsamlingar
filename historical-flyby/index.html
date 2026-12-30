@@ -15,7 +15,7 @@ input[type=range]{accent-color:var(--accent);width:100%}input[type=checkbox]{acc
 </style>
 </head>
 <body>
-<header><div><div class="brand">Svenska församlingar · Open Data Audit</div><div class="heading">Historical FlyBy <small style="font-size:.55em;color:var(--muted)">v0.2.2</small></div></div><div class="links"><a href="https://svenska-forsamlingar-open-data-audit.salgo60.chatgpt.site/?layer=lan&mode=2d&year=1900">Befintlig karta</a><a href="https://github.com/salgo60/Svenskaforsamlingar/issues/153">Issue #153</a></div></header>
+<header><div><div class="brand">Svenska församlingar · Open Data Audit</div><div class="heading">Historical FlyBy <small style="font-size:.55em;color:var(--muted)">v0.3.0</small></div></div><div class="links"><a href="https://svenska-forsamlingar-open-data-audit.salgo60.chatgpt.site/?layer=lan&mode=2d&year=1900">Befintlig karta</a><a href="https://github.com/salgo60/Svenskaforsamlingar/issues/153">Issue #153</a></div></header>
 <main class="layout">
 <section class="visual" aria-label="Historisk karta med tidsreglage">
 <div class="mapstage">
@@ -36,7 +36,7 @@ input[type=range]{accent-color:var(--accent);width:100%}input[type=checkbox]{acc
 <div class="section"><h2>Historiska enheter</h2><label for="layer">Historisk indelning</label><select id="layer"></select><p id="dataStatus" role="status">Pilotdata laddade</p><label for="place">Enhet</label><select id="place"><option value="218205000">Söderala församling</option><option value="010000000">Stockholms län</option></select><div class="row" style="margin-top:12px"><div><label id="areaLabel">Yta</label><div class="metric" id="area"></div></div><div><label>Giltighet</label><div class="metric" id="interval" style="font-size:1rem"></div></div></div><p id="certainty"></p><div class="links" id="sources"></div><div class="periods" id="periods" aria-label="Tillgängliga perioder"></div></div>
 <div class="section"><h2>Jämför gränser</h2><label><input type="checkbox" id="compare"> Visa ett andra år</label><div id="compareBox" hidden><label for="year2">Jämförelseår</label><input id="year2" type="number" min="1500" max="2026" value="1917"><p>Turkos kontur är jämförelseperioden. Kartans raster påverkas inte.</p></div></div>
 <div class="section"><h2>Kartlager</h2><label for="raster">Bakgrund oberoende av TORA-år</label><select id="raster"><option value="none">Ingen rasterbakgrund</option><option value="osm">Nutida OpenStreetMap</option><option value="historic">Stockholmskällan · historisk karta</option><option value="wms" disabled>Historisk WMS (konfigurera nedan)</option><option value="image" disabled>Georefererad lokal kartbild</option></select><label for="opacity" style="margin-top:10px">Transparens för bakgrund</label><input type="range" id="opacity" min="0" max="100" value="85">
-<div id="historicalControls" hidden style="margin-top:12px"><label for="historicalYear">Kartans datering (oberoende av gränsåret)</label><select id="historicalYear"></select><p id="historicCredit"></p><details><summary>Förhandsvisa kartutsnittet</summary><img id="historicPreview" alt="Historiskt kartutsnitt" style="width:100%;margin-top:8px;display:block" loading="lazy"></details><div class="links"><a id="historicSource" target="_blank" rel="noopener">Källpost och licens</a><a id="historicImage" target="_blank" rel="noopener">Öppna WMS-bilden</a></div><p><a href="https://stockholmskallan.stockholm.se/jamfor-kartor/" target="_blank" rel="noopener">Alla 26 år hos Stockholmskällan</a></p><p id="historicExternal" hidden>Detta år visas i den externa kartjämförelsen. Kartans aktuella WMS-bild är oförändrad.</p><button id="stockholm">Flyg till historisk kartbild</button></div><p id="rasterNote">Välj karta. Riksarkivets TORA-gränser styrs av årtalet ovan.</p>
+<div id="historicalControls" hidden style="margin-top:12px"><label for="historicalYear">Kartans datering (oberoende av gränsåret)</label><select id="historicalYear"></select><p id="historicCredit"></p><p id="rasterQuality" style="font-size:.82rem;color:#f6cb80" aria-live="polite"></p><details><summary>Förhandsvisa kartutsnittet</summary><img id="historicPreview" alt="Historiskt kartutsnitt" style="width:100%;margin-top:8px;display:block" loading="lazy"></details><div class="links"><a id="historicSource" target="_blank" rel="noopener">Källpost och licens</a><a id="historicImage" target="_blank" rel="noopener">Öppna WMS-bilden</a></div><p><a href="https://stockholmskallan.stockholm.se/jamfor-kartor/" target="_blank" rel="noopener">Alla 26 år hos Stockholmskällan</a></p><p id="historicExternal" hidden>Detta år visas i den externa kartjämförelsen. Kartans aktuella WMS-bild är oförändrad.</p><button id="stockholm">Flyg till historisk kartbild</button></div><p id="rasterNote">Välj karta. Riksarkivets TORA-gränser styrs av årtalet ovan.</p>
 <details><summary>Lägg till historisk WMS</summary><div class="formgrid"><label>Godkänd WMS-åtkomstpunkt (HTTPS)<input id="wmsUrl" type="url" value="https://maps.lantmateriet.se/historiska-ortofoton/wms/v1"></label><button id="caps">Hämta tillgängliga lager</button><select id="capsLayers" aria-label="WMS-lager" hidden></select><label>Lagernamn (exakt från GetCapabilities)<input id="wmsName" type="text" placeholder="Exakt WMS-lagernamn"></label><label>Visningsnamn / faktisk datering<input id="wmsLabel" type="text" placeholder="Ex. Ortofoto, referensår 1960"></label><label>Källa och licens<input id="wmsCredit" type="text" placeholder="Ex. Lantmäteriet · CC0"></label><button id="applyWms">Aktivera WMS-lager</button><p>WMS kräver EPSG:3857 och webbläsaråtkomst. Lantmäteriets ortofoton är CC0, men behörighet behövs. Använd inga hemliga nycklar i publika URL:er. Konfigurationen sparas inte.</p></div></details>
 <details><summary>Lägg till egen georefererad kartbild</summary><div class="formgrid"><label>PNG/JPEG/WebP, upprättad mot WGS84 (norr upp)<input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp"></label><div class="row"><div><label>Väst °<input id="west" type="number" step="any"></label></div><div><label>Öst °<input id="east" type="number" step="any"></label></div></div><div class="row"><div><label>Syd °<input id="south" type="number" step="any"></label></div><div><label>Nord °<input id="north" type="number" step="any"></label></div></div><label>Visningsnamn, datum och källa<input id="imageLabel" type="text" placeholder="Kartblad, årtal, källa och licens"></label><button id="applyImage">Visa lokal kartbild</button><p>Ingen uppladdning. Hörnkoordinater måste vara verifierade. FlyBy georefererar inte en skannad karta automatiskt.</p></div></details>
 </div>
@@ -62,7 +62,7 @@ const historicalYears=[1996,1976,1972,1956,1954,1944,1940,1934,1930,1921,1913,19
 const stockholmCorners=[[18.0,59.33511290316461],[18.13177331638646,59.33504631008269],[18.131513238277954,59.26772173392667],[18.0,59.26778814991603]];
 const stockBounds=[[18,59.26772],[18.13178,59.33512]];
 function historicURL(h){const u=new URL(h.endpoint);Object.entries({SERVICE:'WMS',VERSION:'1.1.1',REQUEST:'GetMap',FORMAT:'image/png',TRANSPARENT:'true',TILED:'true',WIDTH:'256',HEIGHT:'256',SRS:'EPSG:3011',STYLES:'',BBOX:'150000,6572500,157500,6580000'}).forEach(([k,v])=>u.searchParams.set(k,v));return u.href}
-const cache=new Map();const historicCache=new Map();
+const cache=new Map();const historicCache=new Map();const historicHD=new Map();
 let generation=0, fullData=false;
 
 const periods=id=>data.filter(r=>id==='all'||r.id===id).sort((a,b)=>(a.from??-Infinity)-(b.from??-Infinity));
@@ -79,6 +79,7 @@ let place=layer==='lan'?'010000000':'218205000';
 let ids=['218205000','010000000'];
 let historicalYear=historical[params.get('mapyear')]?params.get('mapyear'):'1885';
 let initialBase=['none','osm','historic'].includes(params.get('base'))?params.get('base'):'osm';
+if(initialBase==='historic')$('opacity').value='100';
 const setOptions=(target,entries,selected)=>{target.replaceChildren(...entries.map(([value,name])=>{const o=document.createElement('option');o.value=value;o.textContent=name;return o}));target.value=selected};
 setOptions($('layer'),Object.entries(definitions),layer);
 setOptions($('historicalYear'),historicalYears.map(y=>[String(y),historical[y]?historical[y].label+' · WMS-källa':y+' · extern karta']),historicalYear);
@@ -124,10 +125,14 @@ function applyRaster(){
 $('hudRaster').textContent=rasterLabel()||'Ingen rasterbakgrund';
 $('historicalControls').hidden=selectedRaster!=='historic';const h=historical[historicalYear];
 $('historicSource').href=h?.source||'https://stockholmskallan.stockholm.se/jamfor-kartor/';$('historicImage').href=h?historicURL(h):'https://stockholmskallan.stockholm.se/jamfor-kartor/';
-$('historicCredit').textContent=h?.credit||'Välj en kartbild';$('historicPreview').src='./data/stockholm/'+historicalYear+'.png';
-$('rasterNote').textContent=selectedRaster==='historic'?'Historisk WMS-bild, begränsad till ett utsnitt i centrala/södra Stockholm. 256 × 256 px källutsnitt; omprojicerat från EPSG:3011 till Web Mercator (EPSG:3857). Gränsernas år och kartans datering är oberoende.':selectedRaster==='wms'?'WMS: '+wms.label+' · '+wms.credit+' · täckning och datering enligt leverantören.':selectedRaster==='image'?'Lokal georefererad bild: '+localImage.label:selectedRaster==='osm'?'Nutida referenskarta. Detta är inte ett historiskt raster.':'Endast historiska polygoner; inga kartbilder.';
+const hd=historicHD.get(historicalYear);
+$('historicCredit').textContent=h?.credit||'Välj en kartbild';$('historicPreview').src='./data/stockholm/'+(hd?'hd/':'')+historicalYear+'.png';
+$('rasterQuality').textContent=hd?hd.source_pixels.toLocaleString('sv-SE')+' × '+hd.source_pixels.toLocaleString('sv-SE')+' px · '+hd.source_metres_per_pixel.toLocaleString('sv-SE')+' m/pixel i källan':'256 × 256 px · lågupplöst reservlager';
+$('rasterQuality').hidden=selectedRaster!=='historic';
+$('rasterNote').textContent=selectedRaster==='historic'?'Historiskt WMS-utsnitt i centrala/södra Stockholm. Källans verkliga bildpunkter, omprojicerade från EPSG:3011 till Web Mercator (EPSG:3857). Gränsernas år och kartans datering är oberoende. Inzoomning utöver källans upplösning tillför inte detaljer.':selectedRaster==='wms'?'WMS: '+wms.label+' · '+wms.credit+' · täckning och datering enligt leverantören.':selectedRaster==='image'?'Lokal georefererad bild: '+localImage.label:selectedRaster==='osm'?'Nutida referenskarta. Detta är inte ett historiskt raster.':'Endast historiska polygoner; inga kartbilder.';
 if(!mapReady){if(selectedRaster!=='none')status('WebGL-kartan är inte tillgänglig. Raster kan inte visas i reservläget.');share();return}
 if(map.getLayer('background-raster'))map.removeLayer('background-raster');if(map.getSource('background-raster'))map.removeSource('background-raster');
+if(map.getLayer('tora-fill'))map.setPaintProperty('tora-fill','fill-opacity',selectedRaster==='historic'?.08:.25);
 for(const yr of ['1885','1934']){
   const id='history-'+yr;
   if(map.getLayer(id)){map.setLayoutProperty(id,'visibility',selectedRaster==='historic'&&historicalYear===yr?'visible':'none');map.setPaintProperty(id,'raster-opacity',+$('opacity').value/100);}
@@ -143,7 +148,7 @@ map.addSource('background-raster',source);map.addLayer({id:'background-raster',t
 share()
 }
 function showStockholm(){if(mapReady)map.fitBounds(stockBounds,{padding:50,duration:1900,maxZoom:14,pitch:tilted?50:0,bearing:tilted?-22:0})}
-$('raster').onchange=e=>{selectedRaster=e.target.value;applyRaster();if(selectedRaster==='historic')showStockholm()};
+$('raster').onchange=e=>{selectedRaster=e.target.value;if(selectedRaster==='historic')$('opacity').value='100';applyRaster();if(selectedRaster==='historic')showStockholm()};
 $('historicalYear').onchange=e=>{const value=e.target.value;if(!historical[value]){status('År '+value+' finns hos Stockholmskällan, men WMS-adressen är ännu inte verifierad. Använd extern jämförelse.');$('historicExternal').hidden=false;$('historicalYear').value=historicalYear;return;}$('historicExternal').hidden=true;historicalYear=value;applyRaster();showStockholm()};
 $('stockholm').onclick=showStockholm;
 $('opacity').oninput=()=>{if(mapReady){for(const id of ['background-raster','history-1885','history-1934'])if(map.getLayer(id))map.setPaintProperty(id,'raster-opacity',+$('opacity').value/100)}};
@@ -161,8 +166,9 @@ map.on('load',()=>{
 mapReady=true;$('map').classList.add('ready');$('fallback').classList.add('hidden');
 for(const yr of ['1885','1934']){
   const id='history-'+yr;
-  const tiles='https://salgo60.github.io/Svenskaforsamlingar/historical-flyby/data/stockholm/'+yr+'/{z}/{x}/{y}.png';
-  map.addSource(id,{type:'raster',tiles:[tiles],tileSize:256,minzoom:7,maxzoom:13,bounds:[18,59.26772173392667,18.13177331638646,59.33511290316461],attribution:historical[yr].credit});
+  const hd=historicHD.get(yr);
+  const tiles='https://salgo60.github.io/Svenskaforsamlingar/historical-flyby/data/stockholm/'+(hd?'hd/':'')+yr+'/{z}/{x}/{y}.png';
+  map.addSource(id,{type:'raster',tiles:[tiles],tileSize:hd?.tile_size||256,minzoom:7,maxzoom:hd?.maxzoom||13,bounds:hd?.tile_bounds||[18,59.26772173392667,18.13177331638646,59.33511290316461],attribution:historical[yr].credit});
   map.addLayer({id,type:'raster',source:id,layout:{visibility:'none'},paint:{'raster-opacity':0.85}});
 }
 map.addSource('tora',{type:'geojson',data:empty()});map.addLayer({id:'tora-fill',type:'fill',source:'tora',paint:{'fill-color':'#f6cb80','fill-opacity':.25}});map.addLayer({id:'tora-known',type:'line',source:'tora',filter:['==',['get','uncertain'],false],paint:{'line-color':'#ffce83','line-width':2.8}});map.addLayer({id:'tora-possible',type:'line',source:'tora',filter:['==',['get','uncertain'],true],paint:{'line-color':'#ffce83','line-width':2.8,'line-dasharray':[2,2]}});
@@ -204,12 +210,15 @@ $('layer').onchange=e=>{stop();loadLayer(e.target.value)};
 $('place').onchange=e=>{stop();pickPlace(e.target.value)};
 async function loadHistoricCache(){
   try{
-    const r=await fetch('./data/stockholm/catalog.json',{signal:AbortSignal.timeout(10000)});if(!r.ok)return;const c=await r.json();
-    for(const entry of c.maps||[]){const yr=String(entry.year);if(historical[yr]&&entry.file===yr+'.png')historicCache.set(yr,entry)}
+    const r=await fetch('./data/stockholm/hd/catalog.json',{signal:AbortSignal.timeout(4500)});if(!r.ok)return;const c=await r.json();
+    for(const entry of c.maps||[]){
+      const yr=String(entry.year);
+      if(historical[yr]&&entry.file===yr+'.png'&&entry.tiles===yr+'/{z}/{x}/{y}.png'&&entry.source_pixels>=2048&&entry.tile_size===512&&[14,15].includes(entry.maxzoom)&&Array.isArray(entry.tile_bounds)&&entry.tile_bounds.length===4)historicHD.set(yr,entry);
+    }
     
   }catch(_){}
 }
-draw();startMap();loadLayer(layer,wanted,!params.has('lng'));loadHistoricCache();
+draw();loadLayer(layer,wanted,!params.has('lng'));loadHistoricCache().finally(startMap);
 
 });
 
